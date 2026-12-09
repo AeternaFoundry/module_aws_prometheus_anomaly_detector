@@ -43,5 +43,14 @@ resource "aws_prometheus_anomaly_detector" "prometheus_anomaly_detectors" {
       skip            = missing_data_action.value.skip
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

@@ -23,6 +23,10 @@ Optional:
     - missing_data_action (block):
         - mark_as_anomaly (optional)
         - skip (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -51,6 +55,11 @@ EOT
       mark_as_anomaly = optional(bool)
       skip            = optional(bool)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
